@@ -1,0 +1,12 @@
+{
+  "title": "Азул",
+  "publisher": "Plan B Games",
+  "price": 1290.00,
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "playTimeMinutes": 45,
+  "minAge": 8,
+  "category": "Сімейна",
+  "boxImageUrl": "/images/azul.jpg",
+  "description": "Викладайте мозаїку з керамічних плиток."
+}
