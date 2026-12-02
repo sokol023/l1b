@@ -1,0 +1,47 @@
+package com.ua.boardgames.web;
+
+import com.ua.boardgames.exception.BoardGameNotFoundException;
+import com.ua.boardgames.exception.GameEventNotFoundException;
+import com.ua.boardgames.web.dto.ErrorResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Глобальна обробка помилок: усі контролери віддають помилки в одному форматі
+ * ({@link ErrorResponse}), а не стандартну сторінку Spring.
+ */
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler({GameEventNotFoundException.class, BoardGameNotFoundException.class})
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleNotFound(RuntimeException ex) {
+        return new ErrorResponse(404, "Not Found", ex.getMessage(), List.of());
+    }
+
+    /** Тіло з {@code @Valid} не пройшло перевірку — перелічуємо поля та причини. */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleValidation(MethodArgumentNotValidException ex) {
+        List<String> details = ex.getBindingResult().getFieldErrors().stream()
+                .map(e -> e.getField() + ": " + e.getDefaultMessage())
+                .sorted(Comparator.naturalOrder())
+                .toList();
+        return new ErrorResponse(400, "Bad Request", "Помилка валідації", details);
+    }
+
+    /** Тіло не вдалося прочитати: зламаний JSON або неправильний формат дати/числа. */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleUnreadable(HttpMessageNotReadableException ex) {
+        return new ErrorResponse(400, "Bad Request",
+                "Некоректне тіло запиту (перевірте JSON і формати полів)", List.of());
+    }
+}

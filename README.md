@@ -17,6 +17,7 @@
 | [`pz13-boardgames`](pz13-boardgames) | ПЗ 13 (практичне 1.3) | Власна сутність `GameEvent`: 5 ендпоінтів CRUD `/api/events`, шари з інтерфейсами, 3 DTO, сидер, фільтр `?city=`, валідація `@Valid` (400) |
 | [`pz14-boardgames`](pz14-boardgames) | ПЗ 14 (заняття 1.4) | Тести для `BoardGame`: Mockito (сервіс), `@WebMvcTest` + `MockMvc` (контролер); валідація `BoardGameRequest`; `@RestControllerAdvice` + `ErrorResponse` для 404/400 |
 | [`pz15-boardgames`](pz15-boardgames) | ПЗ 15 (практичне 1.5) | Тести для `GameEvent`: Mockito (сервіс), `@WebMvcTest` + `MockMvc` (контролер); `@RestControllerAdvice` з єдиним `ErrorResponse` для 404/400; звіт про покриття — у [README роботи](pz15-boardgames/README.md) |
+| [`pz21-boardgames`](pz21-boardgames) | ПЗ 21 (заняття 2.1) | `BoardGame` у PostgreSQL: `docker-compose.yml`, `@Entity`, JPA-адаптер за тим самим інтерфейсом (сервіс і контролер без змін), in-memory під профілем, інтеграційні тести з Testcontainers |
 
 Приклади запитів до кожної роботи наведено у файлі `requests.md` у її папці.
 

@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: boardgames
+
+  # PostgreSQL піднімається через docker-compose.yml (docker compose up -d).
+  # Значення можна перевизначити змінними оточення SPRING_DATASOURCE_*.
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/boardgames}
+    username: ${SPRING_DATASOURCE_USERNAME:boardgames}
+    password: ${SPRING_DATASOURCE_PASSWORD:boardgames}
+
+  jpa:
+    hibernate:
+      # Для навчання: Hibernate сам створює/доповнює таблиці за сутностями.
+      # У проді — validate/none + міграції (Liquibase, ПЗ 22).
+      ddl-auto: update
+    # Вимикаємо Open Session In View: сесія БД не тримається на весь HTTP-запит.
+    open-in-view: false
+
+server:
+  port: 8080

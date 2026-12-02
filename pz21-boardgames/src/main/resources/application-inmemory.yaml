@@ -1,0 +1,10 @@
+# Профіль inmemory: застосунок працює без бази даних, як у Модулі 1.
+# Запуск: ./mvnw spring-boot:run -Dspring-boot.run.profiles=inmemory
+# Вимикаємо автоконфігурацію БД — тоді JPA-адаптер (@Profile("!inmemory")) не потрібен,
+# а ігри зберігаються в InMemoryBoardGameRepository.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
