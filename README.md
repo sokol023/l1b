@@ -15,6 +15,7 @@
 | [`pz11-boardgames`](pz11-boardgames) | ПЗ 11 (заняття 1.1) | Шари domain / repository / service / web, DTO, сидер, `GET /api/games` і `GET /api/games/{id}` (404 для неіснуючого id) |
 | [`pz12-boardgames`](pz12-boardgames) | ПЗ 12 (заняття 1.2) | Повний CRUD: `POST` (201), `PUT` (200/404), `DELETE` (204/404), фільтр `?category=`, вхідний DTO `BoardGameRequest` без `id` |
 | [`pz13-boardgames`](pz13-boardgames) | ПЗ 13 (практичне 1.3) | Власна сутність `GameEvent`: 5 ендпоінтів CRUD `/api/events`, шари з інтерфейсами, 3 DTO, сидер, фільтр `?city=`, валідація `@Valid` (400) |
+| [`pz15-boardgames`](pz15-boardgames) | ПЗ 15 (практичне 1.5) | Тести для `GameEvent`: Mockito (сервіс), `@WebMvcTest` + `MockMvc` (контролер); `@RestControllerAdvice` з єдиним `ErrorResponse` для 404/400; звіт про покриття — у [README роботи](pz15-boardgames/README.md) |
 
 Приклади запитів до кожної роботи наведено у файлі `requests.md` у її папці.
 
