@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-more-board-games
+      author: b.sokol
+      comment: Нове надходження - ще 3 гри (окремий changeSet)
+      changes:
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: title, value: "Патчворк"}
+              - column: {name: publisher, value: "Lookout Games"}
+              - column: {name: price, valueNumeric: 690.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 2}
+              - column: {name: play_time_minutes, valueNumeric: 30}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Абстрактна"}
+              - column: {name: box_image_url, value: "/images/patchwork.jpg"}
+              - column: {name: description, value: "Гра для двох: шийте найкращу ковдру з клаптиків різної форми."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: title, value: "Кінгдоміно"}
+              - column: {name: publisher, value: "Blue Orange"}
+              - column: {name: price, valueNumeric: 750.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 20}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Сімейна"}
+              - column: {name: box_image_url, value: "/images/kingdomino.jpg"}
+              - column: {name: description, value: "Збирайте королівство з тайлів-доміно, поєднуючи однакові землі."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: title, value: "Робінзон Крузо"}
+              - column: {name: publisher, value: "Portal Games"}
+              - column: {name: price, valueNumeric: 2190.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 120}
+              - column: {name: min_age, valueNumeric: 14}
+              - column: {name: category, value: "Кооперативна"}
+              - column: {name: box_image_url, value: "/images/robinson.jpg"}
+              - column: {name: description, value: "Вижити на безлюдному острові: будуйте укриття, полюйте й виконуйте сценарії."}
+        # id задано явно, тому зсуваємо лічильник: перший POST отримає id 24
+        - sql:
+            sql: "ALTER TABLE board_games ALTER COLUMN id RESTART WITH 24"

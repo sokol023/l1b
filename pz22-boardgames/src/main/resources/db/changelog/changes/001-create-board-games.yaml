@@ -1,0 +1,47 @@
+# Таблиця ігор. Імена й типи колонок збігаються з тим, що очікує Hibernate для
+# сутності BoardGame (інакше ddl-auto: validate не пропустить старт застосунку).
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-board-games
+      author: b.sokol
+      changes:
+        - createTable:
+            tableName: board_games
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: publisher
+                  type: varchar(255)
+              - column:
+                  name: price
+                  type: numeric(10,2)
+                  constraints: { nullable: false }
+              - column:
+                  name: min_players
+                  type: int
+              - column:
+                  name: max_players
+                  type: int
+              - column:
+                  name: play_time_minutes
+                  type: int
+              - column:
+                  name: min_age
+                  type: int
+              - column:
+                  name: category
+                  type: varchar(255)
+              - column:
+                  name: box_image_url
+                  type: varchar(255)
+              - column:
+                  name: description
+                  type: varchar(1000)
