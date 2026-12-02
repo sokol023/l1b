@@ -1,0 +1,16 @@
+# Головний набір змін: лише підключає файли змін у порядку застосування.
+# Застосовані changeSet'и записуються в таблицю DATABASECHANGELOG і вдруге не виконуються.
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-create-board-games.yaml
+  - include:
+      file: db/changelog/changes/002-seed-board-games.yaml
+  - include:
+      file: db/changelog/changes/003-seed-more-board-games.yaml
+  # ПЗ 23: власна сутність GameEvent
+  - include:
+      file: db/changelog/changes/004-create-game-events.yaml
+  - include:
+      file: db/changelog/changes/005-seed-game-events.yaml
+  - include:
+      file: db/changelog/changes/006-view-and-function.yaml

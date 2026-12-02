@@ -19,6 +19,7 @@
 | [`pz15-boardgames`](pz15-boardgames) | ПЗ 15 (практичне 1.5) | Тести для `GameEvent`: Mockito (сервіс), `@WebMvcTest` + `MockMvc` (контролер); `@RestControllerAdvice` з єдиним `ErrorResponse` для 404/400; звіт про покриття — у [README роботи](pz15-boardgames/README.md) |
 | [`pz21-boardgames`](pz21-boardgames) | ПЗ 21 (заняття 2.1) | `BoardGame` у PostgreSQL: `docker-compose.yml`, `@Entity`, JPA-адаптер за тим самим інтерфейсом (сервіс і контролер без змін), in-memory під профілем, інтеграційні тести з Testcontainers |
 | [`pz22-boardgames`](pz22-boardgames) | ПЗ 22 (заняття 2.2) | Liquibase: `createTable` + seed (23 гри у двох changeSet'ах), `ddl-auto: validate`; `GET /api/games/page` (`Pageable` → `PageDto`, `?page=&size=&sort=`); опис помилки контрольної суми — у [README роботи](pz22-boardgames/README.md) |
+| [`pz23-boardgames`](pz23-boardgames) | ПЗ 23 (практичне 2.3) | `GameEvent` у PostgreSQL: Liquibase (25 заходів), `GET /api/events/page` з фільтром `?city=` і сортуванням, SQL-view `free_game_events`, функція `count_events_in_city`, автономні тести з Testcontainers — див. [README роботи](pz23-boardgames/README.md) |
 
 Приклади запитів до кожної роботи наведено у файлі `requests.md` у її папці.
 

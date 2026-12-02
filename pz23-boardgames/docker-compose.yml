@@ -1,0 +1,25 @@
+# PostgreSQL для BoardGames UA (ПЗ 21).
+# Запуск:   docker compose up -d
+# Зупинка:  docker compose down        (том лишається — дані зберігаються)
+# Скинути:  docker compose down -v     (видалити том разом із даними)
+services:
+  postgres:
+    image: postgres:16-alpine          # саме -alpine: звичайний образ може відхиляти пояс Europe/Kiev
+    container_name: boardgames-postgres
+    environment:
+      POSTGRES_DB: boardgames
+      POSTGRES_USER: boardgames
+      POSTGRES_PASSWORD: boardgames
+    ports:
+      - "5432:5432"
+    volumes:
+      - boardgames-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # контейнер "healthy", лише коли БД готова приймати підключення
+      test: ["CMD-SHELL", "pg_isready -U boardgames -d boardgames"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  boardgames-pgdata:

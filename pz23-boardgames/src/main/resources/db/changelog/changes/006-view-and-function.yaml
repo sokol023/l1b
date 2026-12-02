@@ -1,0 +1,38 @@
+# ПЗ 23 (оглядово): SQL-view і збережена функція. Обидва читаються з JPA нативними запитами.
+databaseChangeLog:
+  - changeSet:
+      id: 006-view-free-game-events
+      author: b.sokol
+      comment: VIEW - безкоштовні заходи (внесок 0), збережений запит, який читають як таблицю
+      changes:
+        - createView:
+            viewName: free_game_events
+            replaceIfExists: true
+            selectQuery: >
+              SELECT id, title, game_title, format, city, venue, starts_at,
+                     max_seats, entry_fee, description
+              FROM game_events
+              WHERE entry_fee = 0
+      rollback:
+        - dropView:
+            viewName: free_game_events
+
+  - changeSet:
+      id: 006-function-count-events-in-city
+      author: b.sokol
+      comment: Функція - кількість заходів у місті (без урахування регістру)
+      changes:
+        - sql:
+            # тіло функції містить ';', тому не даємо Liquibase ділити його на окремі запити
+            splitStatements: false
+            sql: |
+              CREATE OR REPLACE FUNCTION count_events_in_city(p_city varchar)
+              RETURNS bigint
+              LANGUAGE sql
+              STABLE
+              AS $$
+                SELECT count(*) FROM game_events WHERE lower(city) = lower(p_city);
+              $$;
+      rollback:
+        - sql:
+            sql: "DROP FUNCTION IF EXISTS count_events_in_city(varchar)"

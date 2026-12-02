@@ -1,0 +1,289 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-board-games
+      author: b.sokol
+      comment: Стартовий асортимент - 20 ігор
+      changes:
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Колонізатори"}
+              - column: {name: publisher, value: "Kosmos"}
+              - column: {name: price, valueNumeric: 1650.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 90}
+              - column: {name: min_age, valueNumeric: 10}
+              - column: {name: category, value: "Стратегія"}
+              - column: {name: box_image_url, value: "/images/catan.jpg"}
+              - column: {name: description, value: "Класична економічна стратегія: будуйте поселення, торгуйте ресурсами та прокладайте дороги острова."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: title, value: "Каркасон"}
+              - column: {name: publisher, value: "Hans im Glück"}
+              - column: {name: price, valueNumeric: 990.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: play_time_minutes, valueNumeric: 40}
+              - column: {name: min_age, valueNumeric: 7}
+              - column: {name: category, value: "Сімейна"}
+              - column: {name: box_image_url, value: "/images/carcassonne.jpg"}
+              - column: {name: description, value: "Викладайте тайли, збирайте середньовічний ландшафт і розставляйте підданих на міста й дороги."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: title, value: "Коднеймс"}
+              - column: {name: publisher, value: "Czech Games Edition"}
+              - column: {name: price, valueNumeric: 650.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 8}
+              - column: {name: play_time_minutes, valueNumeric: 15}
+              - column: {name: min_age, valueNumeric: 14}
+              - column: {name: category, value: "Вечірня"}
+              - column: {name: box_image_url, value: "/images/codenames.jpg"}
+              - column: {name: description, value: "Командна гра в асоціації: капітан одним словом підказує, які агенти належать вашій команді."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: title, value: "Пандемія"}
+              - column: {name: publisher, value: "Z-Man Games"}
+              - column: {name: price, valueNumeric: 1390.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 45}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Кооперативна"}
+              - column: {name: box_image_url, value: "/images/pandemic.jpg"}
+              - column: {name: description, value: "Команда фахівців разом стримує спалахи чотирьох хвороб і шукає ліки."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: title, value: "Тераформування Марса"}
+              - column: {name: publisher, value: "FryxGames"}
+              - column: {name: price, valueNumeric: 2250.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: play_time_minutes, valueNumeric: 120}
+              - column: {name: min_age, valueNumeric: 12}
+              - column: {name: category, value: "Стратегія"}
+              - column: {name: box_image_url, value: "/images/terraforming-mars.jpg"}
+              - column: {name: description, value: "Корпорації роблять Марс придатним для життя: температура, кисень і океани."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: title, value: "Азул"}
+              - column: {name: publisher, value: "Plan B Games"}
+              - column: {name: price, valueNumeric: 1290.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 45}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Абстрактна"}
+              - column: {name: box_image_url, value: "/images/azul.jpg"}
+              - column: {name: description, value: "Збирайте керамічні плитки й викладайте мозаїку на стіні палацу."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: title, value: "Квиток на потяг: Європа"}
+              - column: {name: publisher, value: "Days of Wonder"}
+              - column: {name: price, valueNumeric: 1890.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: play_time_minutes, valueNumeric: 60}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Сімейна"}
+              - column: {name: box_image_url, value: "/images/ticket-to-ride.jpg"}
+              - column: {name: description, value: "Прокладайте залізничні маршрути між містами Європи й виконуйте завдання-квитки."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: title, value: "Діксіт"}
+              - column: {name: publisher, value: "Libellud"}
+              - column: {name: price, valueNumeric: 1050.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 8}
+              - column: {name: play_time_minutes, valueNumeric: 30}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Вечірня"}
+              - column: {name: box_image_url, value: "/images/dixit.jpg"}
+              - column: {name: description, value: "Загадуйте асоціації до казкових ілюстрацій і вгадуйте карти інших гравців."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: title, value: "Сім чудес"}
+              - column: {name: publisher, value: "Repos Production"}
+              - column: {name: price, valueNumeric: 1750.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 7}
+              - column: {name: play_time_minutes, valueNumeric: 30}
+              - column: {name: min_age, valueNumeric: 10}
+              - column: {name: category, value: "Стратегія"}
+              - column: {name: box_image_url, value: "/images/7-wonders.jpg"}
+              - column: {name: description, value: "Драфт карт за три епохи: розвивайте цивілізацію та будуйте своє диво світу."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: title, value: "Розквіт"}
+              - column: {name: publisher, value: "Stonemaier Games"}
+              - column: {name: price, valueNumeric: 1990.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: play_time_minutes, valueNumeric: 70}
+              - column: {name: min_age, valueNumeric: 10}
+              - column: {name: category, value: "Сімейна"}
+              - column: {name: box_image_url, value: "/images/wingspan.jpg"}
+              - column: {name: description, value: "Приваблюйте птахів у заповідник: кожен вид дає власні здібності й комбінації."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: title, value: "Ганзейський союз"}
+              - column: {name: publisher, value: "Argentum Verlag"}
+              - column: {name: price, valueNumeric: 1450.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: play_time_minutes, valueNumeric: 60}
+              - column: {name: min_age, valueNumeric: 12}
+              - column: {name: category, value: "Стратегія"}
+              - column: {name: box_image_url, value: "/images/hansa.jpg"}
+              - column: {name: description, value: "Торгові шляхи середньовічної Ганзи: контролюйте міста й розвивайте свою контору."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: title, value: "Мисливці за скарбами"}
+              - column: {name: publisher, value: "Zoch Verlag"}
+              - column: {name: price, valueNumeric: 450.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 6}
+              - column: {name: play_time_minutes, valueNumeric: 20}
+              - column: {name: min_age, valueNumeric: 6}
+              - column: {name: category, value: "Сімейна"}
+              - column: {name: box_image_url, value: "/images/treasure.jpg"}
+              - column: {name: description, value: "Швидка дитяча гра на пам'ять: шукайте скарби під однаковими фішками."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: title, value: "Залізний трон"}
+              - column: {name: publisher, value: "Fantasy Flight Games"}
+              - column: {name: price, valueNumeric: 2450.00}
+              - column: {name: min_players, valueNumeric: 3}
+              - column: {name: max_players, valueNumeric: 6}
+              - column: {name: play_time_minutes, valueNumeric: 180}
+              - column: {name: min_age, valueNumeric: 14}
+              - column: {name: category, value: "Стратегія"}
+              - column: {name: box_image_url, value: "/images/thrones.jpg"}
+              - column: {name: description, value: "Дипломатія, союзи та зради в боротьбі за континент."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: title, value: "Мафія: Хрещений батько"}
+              - column: {name: publisher, value: "Ігромаг"}
+              - column: {name: price, valueNumeric: 350.00}
+              - column: {name: min_players, valueNumeric: 6}
+              - column: {name: max_players, valueNumeric: 16}
+              - column: {name: play_time_minutes, valueNumeric: 40}
+              - column: {name: min_age, valueNumeric: 12}
+              - column: {name: category, value: "Вечірня"}
+              - column: {name: box_image_url, value: "/images/mafia.jpg"}
+              - column: {name: description, value: "Мирні жителі проти мафії: шукайте злочинців за поведінкою гравців."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: title, value: "Острів духів"}
+              - column: {name: publisher, value: "Greater Than Games"}
+              - column: {name: price, valueNumeric: 2390.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 120}
+              - column: {name: min_age, valueNumeric: 13}
+              - column: {name: category, value: "Кооперативна"}
+              - column: {name: box_image_url, value: "/images/spirit-island.jpg"}
+              - column: {name: description, value: "Духи острова разом захищають його від колонізаторів."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: title, value: "Шакал"}
+              - column: {name: publisher, value: "Magellan"}
+              - column: {name: price, valueNumeric: 890.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 60}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Сімейна"}
+              - column: {name: box_image_url, value: "/images/jackal.jpg"}
+              - column: {name: description, value: "Піратська гра: висаджуйтеся на острів, шукайте золото й переносьте його на корабель."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: title, value: "Каскадія"}
+              - column: {name: publisher, value: "AEG"}
+              - column: {name: price, valueNumeric: 1290.00}
+              - column: {name: min_players, valueNumeric: 1}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 40}
+              - column: {name: min_age, valueNumeric: 10}
+              - column: {name: category, value: "Абстрактна"}
+              - column: {name: box_image_url, value: "/images/cascadia.jpg"}
+              - column: {name: description, value: "Складайте ландшафти північно-західної Америки й розселяйте тварин за умовами."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: title, value: "Ханабі"}
+              - column: {name: publisher, value: "Cocktail Games"}
+              - column: {name: price, valueNumeric: 390.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 5}
+              - column: {name: play_time_minutes, valueNumeric: 25}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Кооперативна"}
+              - column: {name: box_image_url, value: "/images/hanabi.jpg"}
+              - column: {name: description, value: "Кооперативний феєрверк: ви бачите карти всіх, крім своїх."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: title, value: "Брасс: Бірмінгем"}
+              - column: {name: publisher, value: "Roxley"}
+              - column: {name: price, valueNumeric: 2690.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 4}
+              - column: {name: play_time_minutes, valueNumeric: 120}
+              - column: {name: min_age, valueNumeric: 14}
+              - column: {name: category, value: "Стратегія"}
+              - column: {name: box_image_url, value: "/images/brass.jpg"}
+              - column: {name: description, value: "Промислова революція в Англії: будуйте шахти, заводи й канали."}
+        - insert:
+            tableName: board_games
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: title, value: "Елементарно!"}
+              - column: {name: publisher, value: "Feelindigo"}
+              - column: {name: price, valueNumeric: 690.00}
+              - column: {name: min_players, valueNumeric: 2}
+              - column: {name: max_players, valueNumeric: 6}
+              - column: {name: play_time_minutes, valueNumeric: 20}
+              - column: {name: min_age, valueNumeric: 8}
+              - column: {name: category, value: "Вечірня"}
+              - column: {name: box_image_url, value: "/images/elementary.jpg"}
+              - column: {name: description, value: "Детективна гра на швидкість: розгадайте злочин за набором підказок."}
+        # id задано явно, тому зсуваємо лічильник: перший POST отримає id 21
+        - sql:
+            sql: "ALTER TABLE board_games ALTER COLUMN id RESTART WITH 21"

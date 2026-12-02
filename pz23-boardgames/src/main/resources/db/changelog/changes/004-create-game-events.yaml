@@ -1,0 +1,49 @@
+# ПЗ 23: таблиця ігрових заходів. Імена/типи колонок збігаються з сутністю GameEvent
+# (startsAt → starts_at, entryFee → entry_fee …), інакше ddl-auto: validate не пропустить.
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-game-events
+      author: b.sokol
+      changes:
+        - createTable:
+            tableName: game_events
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: game_title
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: format
+                  type: varchar(255)
+              - column:
+                  name: city
+                  type: varchar(255)
+                  constraints: { nullable: false }
+              - column:
+                  name: venue
+                  type: varchar(255)
+              - column:
+                  name: starts_at
+                  type: timestamp
+                  constraints: { nullable: false }
+              - column:
+                  name: max_seats
+                  type: int
+              - column:
+                  name: entry_fee
+                  type: numeric(10,2)
+              - column:
+                  name: description
+                  type: varchar(1000)
+        # індекс під фільтр за містом (lower(city) = lower(?))
+        - sql:
+            sql: "CREATE INDEX idx_game_events_city ON game_events (lower(city))"

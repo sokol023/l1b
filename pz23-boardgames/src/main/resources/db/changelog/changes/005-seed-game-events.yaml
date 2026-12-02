@@ -1,0 +1,335 @@
+# ПЗ 23: стартові заходи — 25 записів, щоб пагінація показувала кілька сторінок.
+databaseChangeLog:
+  - changeSet:
+      id: 005-seed-game-events
+      author: b.sokol
+      comment: Розклад заходів на грудень 2026 - березень 2027
+      changes:
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Кубок Колонізаторів"}
+              - column: {name: game_title, value: "Колонізатори"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: venue, value: "Клуб «Кубик», вул. Київська, 12"}
+              - column: {name: starts_at, valueDate: "2026-12-12T11:00:00"}
+              - column: {name: max_seats, valueNumeric: 16}
+              - column: {name: entry_fee, valueNumeric: 150.00}
+              - column: {name: description, value: "Відбірковий турнір: 4 тури за швейцарською системою, фінал на чотирьох."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: title, value: "Вечір кооперативних ігор"}
+              - column: {name: game_title, value: "Пандемія"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: venue, value: "Магазин BoardGames UA, вул. Михайлівська, 5"}
+              - column: {name: starts_at, valueDate: "2026-12-18T18:30:00"}
+              - column: {name: max_seats, valueNumeric: 12}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Граємо командою проти гри. Правила пояснюємо на місці."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: title, value: "Коднеймс-баттл"}
+              - column: {name: game_title, value: "Коднеймс"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: venue, value: "Антикафе «Хід», вул. Велика Васильківська, 40"}
+              - column: {name: starts_at, valueDate: "2026-12-20T15:00:00"}
+              - column: {name: max_seats, valueNumeric: 24}
+              - column: {name: entry_fee, valueNumeric: 100.00}
+              - column: {name: description, value: "Командний турнір у парах: капітан і агент."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: title, value: "Демо «Тераформування Марса»"}
+              - column: {name: game_title, value: "Тераформування Марса"}
+              - column: {name: format, value: "Демо"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: venue, value: "Магазин BoardGames UA, просп. Перемоги, 22"}
+              - column: {name: starts_at, valueDate: "2027-01-09T12:00:00"}
+              - column: {name: max_seats, valueNumeric: 8}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Показова партія з поясненням правил."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: title, value: "Сімейна субота"}
+              - column: {name: game_title, value: "Каркасон"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Львів"}
+              - column: {name: venue, value: "Клуб «Тайл», вул. Городоцька, 7"}
+              - column: {name: starts_at, valueDate: "2027-01-16T11:00:00"}
+              - column: {name: max_seats, valueNumeric: 20}
+              - column: {name: entry_fee, valueNumeric: 50.00}
+              - column: {name: description, value: "Партії для батьків із дітьми від 7 років."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: title, value: "Ніч Азулу"}
+              - column: {name: game_title, value: "Азул"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: venue, value: "Клуб «Кубик», вул. Київська, 12"}
+              - column: {name: starts_at, valueDate: "2027-01-22T19:00:00"}
+              - column: {name: max_seats, valueNumeric: 12}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Вечір мозаїки: кілька столів Азулу."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: title, value: "Відкритий турнір «Сім чудес»"}
+              - column: {name: game_title, value: "Сім чудес"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Одеса"}
+              - column: {name: venue, value: "Клуб «Маяк», вул. Дерибасівська, 3"}
+              - column: {name: starts_at, valueDate: "2027-01-23T12:00:00"}
+              - column: {name: max_seats, valueNumeric: 21}
+              - column: {name: entry_fee, valueNumeric: 120.00}
+              - column: {name: description, value: "Три тури драфту, підсумок за сумою очок."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: title, value: "Квиток на потяг: марафон"}
+              - column: {name: game_title, value: "Квиток на потяг: Європа"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Харків"}
+              - column: {name: venue, value: "Антикафе «Станція», вул. Сумська, 18"}
+              - column: {name: starts_at, valueDate: "2027-01-24T16:00:00"}
+              - column: {name: max_seats, valueNumeric: 15}
+              - column: {name: entry_fee, valueNumeric: 70.00}
+              - column: {name: description, value: "Граємо кілька партій поспіль, переможець отримує доповнення."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: title, value: "Демо «Розквіт»"}
+              - column: {name: game_title, value: "Розквіт"}
+              - column: {name: format, value: "Демо"}
+              - column: {name: city, value: "Львів"}
+              - column: {name: venue, value: "Магазин BoardGames UA, пл. Ринок, 9"}
+              - column: {name: starts_at, valueDate: "2027-01-30T13:00:00"}
+              - column: {name: max_seats, valueNumeric: 10}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Знайомство з грою про птахів і заповідники."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: title, value: "Ліга Діксіту"}
+              - column: {name: game_title, value: "Діксіт"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: venue, value: "Антикафе «Хід», вул. Велика Васильківська, 40"}
+              - column: {name: starts_at, valueDate: "2027-02-06T17:00:00"}
+              - column: {name: max_seats, valueNumeric: 24}
+              - column: {name: entry_fee, valueNumeric: 80.00}
+              - column: {name: description, value: "Перший тур сезонної ліги асоціацій."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: title, value: "Острів духів: кампанія"}
+              - column: {name: game_title, value: "Острів духів"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Харків"}
+              - column: {name: venue, value: "Клуб «Тотем», вул. Пушкінська, 44"}
+              - column: {name: starts_at, valueDate: "2027-02-07T15:00:00"}
+              - column: {name: max_seats, valueNumeric: 8}
+              - column: {name: entry_fee, valueNumeric: 100.00}
+              - column: {name: description, value: "Кооперативна кампанія з трьох сценаріїв за вечір."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: title, value: "Шахи майбутнього: Патчворк"}
+              - column: {name: game_title, value: "Патчворк"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: venue, value: "Клуб «Кубик», вул. Київська, 12"}
+              - column: {name: starts_at, valueDate: "2027-02-13T11:00:00"}
+              - column: {name: max_seats, valueNumeric: 16}
+              - column: {name: entry_fee, valueNumeric: 60.00}
+              - column: {name: description, value: "Турнір для двох гравців на вибування."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: title, value: "Мафія у BoardGames UA"}
+              - column: {name: game_title, value: "Мафія: Хрещений батько"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Одеса"}
+              - column: {name: venue, value: "Магазин BoardGames UA, вул. Пушкінська, 1"}
+              - column: {name: starts_at, valueDate: "2027-02-14T19:00:00"}
+              - column: {name: max_seats, valueNumeric: 16}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Вечір мафії з ведучим, ролі роздаємо на місці."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: title, value: "Брасс для досвідчених"}
+              - column: {name: game_title, value: "Брасс: Бірмінгем"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: venue, value: "Клуб «Індастрі», вул. Межигірська, 11"}
+              - column: {name: starts_at, valueDate: "2027-02-20T14:00:00"}
+              - column: {name: max_seats, valueNumeric: 8}
+              - column: {name: entry_fee, valueNumeric: 150.00}
+              - column: {name: description, value: "Дві партії з розбором стратегій."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: title, value: "Каскадія: дитячий клуб"}
+              - column: {name: game_title, value: "Каскадія"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Львів"}
+              - column: {name: venue, value: "Клуб «Тайл», вул. Городоцька, 7"}
+              - column: {name: starts_at, valueDate: "2027-02-21T11:00:00"}
+              - column: {name: max_seats, valueNumeric: 12}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Заняття для дітей 8–12 років."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: title, value: "Кубок Ханабі"}
+              - column: {name: game_title, value: "Ханабі"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Харків"}
+              - column: {name: venue, value: "Антикафе «Станція», вул. Сумська, 18"}
+              - column: {name: starts_at, valueDate: "2027-02-27T16:00:00"}
+              - column: {name: max_seats, valueNumeric: 20}
+              - column: {name: entry_fee, valueNumeric: 50.00}
+              - column: {name: description, value: "Командний кооперативний турнір: рахуємо найкращий феєрверк."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: title, value: "Робінзон: виживання"}
+              - column: {name: game_title, value: "Робінзон Крузо"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: venue, value: "Магазин BoardGames UA, вул. Михайлівська, 5"}
+              - column: {name: starts_at, valueDate: "2027-03-05T18:00:00"}
+              - column: {name: max_seats, valueNumeric: 8}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Проходимо перший сценарій разом."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: title, value: "Залізний трон: дипломатія"}
+              - column: {name: game_title, value: "Залізний трон"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Одеса"}
+              - column: {name: venue, value: "Клуб «Маяк», вул. Дерибасівська, 3"}
+              - column: {name: starts_at, valueDate: "2027-03-06T11:00:00"}
+              - column: {name: max_seats, valueNumeric: 12}
+              - column: {name: entry_fee, valueNumeric: 200.00}
+              - column: {name: description, value: "Повна партія на шістьох, два столи."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: title, value: "Демо «Кінгдоміно»"}
+              - column: {name: game_title, value: "Кінгдоміно"}
+              - column: {name: format, value: "Демо"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: venue, value: "Магазин BoardGames UA, просп. Перемоги, 22"}
+              - column: {name: starts_at, valueDate: "2027-03-07T12:00:00"}
+              - column: {name: max_seats, valueNumeric: 8}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Коротка сімейна гра — пояснимо за 5 хвилин."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: title, value: "Шакал: піратський вечір"}
+              - column: {name: game_title, value: "Шакал"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Львів"}
+              - column: {name: venue, value: "Клуб «Тайл», вул. Городоцька, 7"}
+              - column: {name: starts_at, valueDate: "2027-03-13T17:00:00"}
+              - column: {name: max_seats, valueNumeric: 16}
+              - column: {name: entry_fee, valueNumeric: 40.00}
+              - column: {name: description, value: "Піратська тематика, костюми вітаються."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: title, value: "Ганза: торговий турнір"}
+              - column: {name: game_title, value: "Ганзейський союз"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Харків"}
+              - column: {name: venue, value: "Клуб «Тотем», вул. Пушкінська, 44"}
+              - column: {name: starts_at, valueDate: "2027-03-14T12:00:00"}
+              - column: {name: max_seats, valueNumeric: 15}
+              - column: {name: entry_fee, valueNumeric: 90.00}
+              - column: {name: description, value: "Два тури й фінал для найкращих торговців."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: title, value: "Елементарно! Детективний квест"}
+              - column: {name: game_title, value: "Елементарно!"}
+              - column: {name: format, value: "Ігровий вечір"}
+              - column: {name: city, value: "Житомир"}
+              - column: {name: venue, value: "Клуб «Кубик», вул. Київська, 12"}
+              - column: {name: starts_at, valueDate: "2027-03-19T19:00:00"}
+              - column: {name: max_seats, valueNumeric: 18}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Розгадуємо справи в командах по троє."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: title, value: "Кубок Колонізаторів: фінал"}
+              - column: {name: game_title, value: "Колонізатори"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Київ"}
+              - column: {name: venue, value: "Антикафе «Хід», вул. Велика Васильківська, 40"}
+              - column: {name: starts_at, valueDate: "2027-03-20T11:00:00"}
+              - column: {name: max_seats, valueNumeric: 16}
+              - column: {name: entry_fee, valueNumeric: 200.00}
+              - column: {name: description, value: "Фінал сезону для переможців відбіркових турнірів."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 24}
+              - column: {name: title, value: "Демо «Мисливці за скарбами»"}
+              - column: {name: game_title, value: "Мисливці за скарбами"}
+              - column: {name: format, value: "Демо"}
+              - column: {name: city, value: "Одеса"}
+              - column: {name: venue, value: "Магазин BoardGames UA, вул. Пушкінська, 1"}
+              - column: {name: starts_at, valueDate: "2027-03-21T11:00:00"}
+              - column: {name: max_seats, valueNumeric: 10}
+              - column: {name: entry_fee, valueNumeric: 0.00}
+              - column: {name: description, value: "Для найменших гравців від 6 років."}
+        - insert:
+            tableName: game_events
+            columns:
+              - column: {name: id, valueNumeric: 25}
+              - column: {name: title, value: "Сім чудес: командний кубок"}
+              - column: {name: game_title, value: "Сім чудес"}
+              - column: {name: format, value: "Турнір"}
+              - column: {name: city, value: "Львів"}
+              - column: {name: venue, value: "Клуб «Тайл», вул. Городоцька, 7"}
+              - column: {name: starts_at, valueDate: "2027-03-27T12:00:00"}
+              - column: {name: max_seats, valueNumeric: 14}
+              - column: {name: entry_fee, valueNumeric: 100.00}
+              - column: {name: description, value: "Командний залік: двоє гравців на команду."}
+        # id задано явно, тому зсуваємо лічильник: перший POST отримає id 26
+        - sql:
+            sql: "ALTER TABLE game_events ALTER COLUMN id RESTART WITH 26"
